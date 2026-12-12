@@ -1,0 +1,391 @@
+*{ box-sizing:border-box;}
+body{ 
+    margin:0;      /* heq hapesiren rreth faqes */
+    background-color:#171513;   /*cakton ngjyren e backgroundit te faqes*/
+    color: #fff8f0;    /*cakton ngjyren baze te tekstit*/
+    font-family: Arial, sans-serif;    /*Perdor fontin Arial ose nese ai nuk paraqitet ne web perdor nje font tjeter te tipit sans-serif.*/
+}
+a{
+    color: inherit;  /*linku e mer ngjyren nga elementi ku ndodhet.*/
+    text-decoration: none;   /*linqet permbajne vijen automatike poshte, text-decoration: none; e heq vijen*/
+}
+.kryefaqja{
+    position: relative; /*fotot pozicionohen ne menyre relative ne faqe*/
+    display: flex;  /*na lejon mi radhit elementet brenda kesaj pjese te faqes*/
+    flex-direction: column;  /*tregon si radhiten keto elemente nga lart poshte*/
+    min-height: 100vh;  /*vh-> viewport height -madhesia e faqes shfaqet te pakten sa madhesia e ekranit te perdoruesit*/
+    min-height: 100svh;  /*svh -> small viewport height - Pershtat lartesine (kryesisht per telefona) edhe kur shihen shiritat e perdoruesit ne telefon.*/
+    background: #171513 url("../Images/Guri.png") right center / cover no-repeat;  /*cakton ngjyren e backgroundit dhe vendos foton Guri.png ne te djathte dhe ne qender te faqes, cover->fotot mbulojne gjithe faqen, no-repeat->fotoja nuk perseritet*/
+    isolation: isolate; /*i mban fotot prapa tekstit*/
+    overflow: hidden; /*fsheh pjeset qe dalin jasht faqes*/
+}
+.hero-bg{
+    position: absolute; /*I pozicionon fotot ne raport me .kryefaqja*/
+    inset:0; /*vendos foton ne te gjithe faqen*/
+    z-index:-3; /*vendos foton prapa tekstit*/
+    background-position: right center; /*vendos foton ne te djathte dhe ne qender te faqes*/
+    background-size: cover; /*fotot mbulojne gjithe faqen*/
+    background-repeat: no-repeat; /*fotoja nuk perseritet*/
+    opacity: 0; /*e fsheh foton deri sa .active ta shfaqe*/
+    transform: scale(1.06); /*e zmadhon foton per 6%*/
+    transition: opacity 0.5s ease-in-out, transform 8s ease-out; /*zbut shfaqjen e fotos dhe ndryshimin e madhesise*/
+    pointer-events: none; /*e ben foton te pa klikueshme*/
+}
+.hero-bg.slide-dalese, .hero-bg.active{
+    opacity: 1; /*e mban foton qe po largohet te dukshme dhe ate aktive*/
+    transform: scale(1); /*e kthen madhesine e fotos ne normale*/
+}
+.hero-bg.slide-dalese{
+    z-index: -2; /*e mban foton qe po largohet prapa fotos aktive*/
+}
+.hero-bg.active{
+    z-index: -1; /*e vendos foton aktive mbi foton qe po largohet*/
+}
+.foto-vila{
+    background-image: url("../Images/Guri.png"); /*vendos foton Guri.png per pamjen e viles.*/
+}
+.foto-banesa{
+    background-image: url("../Images/banesat.png"); /*vendos foton banesat.png per pamjen e baneses.*/
+}
+.foto-shtepi{
+    background-image: url("../Images/shtepite.png"); /*vendos foton shtepite.png per pamjen e shtepise.*/
+}
+.paneli{
+    position: absolute; /*pozicionon panelin ne raport me .kryefaqja*/
+    z-index: 2; /*e vendos panelin mbi fotot*/
+    top: 0; /*paneli fillon nga skaji i siperm*/
+    right: 0; /*paneli ngjitet ne skajin e djathte*/
+    bottom: 0; /*paneli shtrihet deri ne skajin e poshtem*/
+    width: 25%; /*paneli ze 25% te gjeresise se kryefaqes*/
+    display: flex; /*na lejon mi radhit elementet brenda panelit*/
+    flex-direction: column; /*radhit elementet nga lart poshte*/
+    align-items: center; /*vendos elementet ne qender nga e majta ne te djathte*/
+    isolation: isolate; /*grupon shtresat brenda panelit, si sfondin dhe tekstin.*/
+}
+.paneli::before{
+    content:""; /*krijon shtresen e erret te panelit*/
+    position: absolute; /*pozicionon shtresen brenda panelit*/
+    z-index: -1; /*vendos shtresen prapa permbajtjes se panelit*/
+    inset:0; /*e shtrin shtresen deri te 4 skajet e panelit*/
+    background: linear-gradient(to right, transparent, rgba(14,14,16,0.68)45%); /*Nis transparente majtas dhe arrin ngjyren e erret 45% te gjeresise*/
+    
+    pointer-events:none; /*e ben shtresen te pa klikueshme*/
+}
+.themelimi{
+    margin: 30px 0 0; /*len 30px hapesire mbi tekstin ESTD. 2026*/
+    color: #f4ceac; /*cakton ngjyren e tesktit ESTD. 2026*/
+    font-size: 13px; /*cakton madhesine e tekstit ESTD. 2026*/
+    letter-spacing: 3px;  /*shton hapesiren mes shkronjave*/
+}
+.brand-logo{
+    position: absolute; /*pozicionon logon brenda panelit.*/
+    top: 55%; /*venod logon pak me poshte se mesi i panelit*/
+    left: 50%; /*vendos logon ne mes te panelit*/
+    transform: translate(-50%, -50%); /*e leviz logon majtas dhe lart qe qendra e saj te jete te pika e caktuar me left dhe top.*/
+    display: flex; /* na lejon mi radhit elementet brenda logos*/
+    flex-direction: column; 
+    align-items: center;
+    width: max-content; /*e ben gjeresine e logos te pershtatet me permbajtjen e saj*/
+    max-width: calc(100% - 24px); /*le te pakten 24px hapesire anash logos*/
+    color: #fff; /*i jep logos ngjyre te bardhe*/
+    text-align: center; /*e vendos tekstin e logos ne mes*/
+    user-select: none; /*parandalon perzgjedhjen e tekstit me maus*/
+}
+.brand-tower-icon{
+    display: block;
+    width: clamp(68px, 9vw, 118px);  /*gjeresia ndryshon me ekranin prej 68px deri ne 118px, por nuk e kalon 9% te gjeresise se ekranit*/
+    max-width: 100%; /*kulla smund te jet me e gjere se hapesira ku ndodhet*/
+    margin-bottom: 17px; /*len hapesire 17px poshte kulles*/
+}
+.brand-main-row{
+    display: flex;
+    align-items: center;
+    justify-content: center; /*vendos B&S | EMPIRE ne mes horzontalisht*/
+    gap: 0.27em; /*cakton hapesiren ne mes B&S, vijes dhe EMPIRE*/
+    font-family: "Cormorant Garamond", "Times New Roman", serif; 
+    font-size: clamp(21px, 2.6vw, 40px); /*Madhesia e tekstit ndryshon me ekranin, prej 21 px deri ne 40px, por nuk e kalon 2.6% te gjeresise se ekranit*/
+    font-weight: 400; /*caktohet trashesia normale e shkronjave*/
+    line-height: 1; /*lartesia e rreshtit eshte sa madhesia e fontit*/
+}
+.monogram-bs-svg{
+    display:block;
+    flex: 0 0 auto; /*mban B&S ne gjeresine e vet, edhe kur rreshti ka pak hapesire*/
+    width: auto;
+    height: 0.68em; /*artesia e B&S eshte 68% e madhesise se fontit te rreshtit*/
+}
+.vija-ndarese{
+    display: block;
+    flex: 0 0 1px; 
+    height: 0.65em;
+    background-color: currentColor; /*e ben ngjyren e vijes te njejte me ngjyren e tekstit*/
+    opacity: 0.8; /*e ben vijen pak transparente*/
+}
+.brand-empire{
+    font: inherit;
+    letter-spacing: 0.045em;
+    margin-inline-end: -0.045em; 
+}
+.vija-horizontale{
+    width: 30px;
+    height: 1px;
+    margin: 9px 0 10px; /*len hapesire 9px mbi vijen dhe 10px poshte saj*/
+    background-color: currentColor; 
+}
+.brand-residence{
+    padding-inline-start: 0.32em;  /*shton pak hapesire majtas, qe fjala te duket ne mes*/
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    line-height: 1.2;
+}
+.paneli-poshte{
+    position: absolute;
+    right: 0;
+    bottom: 6%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    text-align: center;
+}
+.llogaria{
+    display:flex;
+    align-items: center;
+    gap: 15px;
+}
+.llogaria .vija-ndarese{
+    color: #dbc3ae; 
+}
+.copyright{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: rgba(255, 248,240, 0.76);
+}
+.permbajtja{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /*e shtyn permbajtjen nga fundi i faqes*/
+    padding: 64px 0 8vh; /*le 64px hapesire lart dhe 8vh hapesire poshte*/
+}
+.brezi{
+    position: relative;
+    isolation: isolate; /*mban sfondin e brezit prapa titullit*/
+    width: 70%;
+    padding: 26px 6% 26px 5vw; /*hapesira brenda brezit: lart, djathtas, poshte, majtas.*/
+}
+.brezi::before{
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(to right, rgba(14,14,16,0.75),transparent); /*sfondi nis i erret majtas pastaj zbehet djathtas*/
+}
+#titulli-dinamik{
+    margin: 0;
+    font-family: "Palatino Linotype", Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.25;
+    white-space: pre-line;/*ruan ndarjet e rreshtave qe vijne nga Javascript me \n*/
+    color: rgba(255, 248,240, 0.82);
+}
+.pronat-tabs{
+    --slajdi-aktiv: 0; /*pozicioni fillestar i vijes eshte te butoni i pare, Vila*/
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr)); /*krijon 3 kolona me gjeresi te barabart*/
+    gap: 8px;
+    width: max-content;
+    max-width:90%;
+    margin: 8px 5vw 0; /*hapesire 8px siper dhe 5vw anesh*/
+}
+.tab{
+    border:0;
+    padding: 8px 10px 10px; 
+    background: transparent;
+    color: #f5f3ef;
+    font: inherit;
+    font-size: 13px; 
+    cursor: pointer;  /*kursori behet si dore kur kalon mbi buton*/
+}
+.tab:focus-visible{
+    outline: 1px solid #c8a97e; /*shfaq nje kornize kurbutoni mer fokus me tab*/
+    outline-offset: 3px; /*le 3px hapesiremes butonit dhe kornizes*/
+}
+.pronat-tabs::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc(100%/3); /*vija nxe 1/3 e gjeresise se grupit*/
+    height: 1px;
+    background-color: #c8a97e;
+    transform:translateX(calc(var(--slajdi-aktiv)*100%)); /*e zhvendos vijen sipas butonit te zgjedhur*/
+    transition: transform 320ms ease; /*e leviz vijen bute per 320 milisekonda*/
+    pointer-events: none;
+}
+.vija-motion{
+    position:relative;
+    display: inline-block;
+    padding-bottom: 5px; /*le hapesire mes tekstit dhe vijes*/
+}
+.vija-motion::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left:0;
+    width:0;
+    height:1px;
+    background-color: currentColor;
+    transition: width 320ms ease; /*vija zgjidhet dhe shkurtohet bute*/
+}
+.vija-motion.vija-aktive::after,.vija-motion:focus-visible::after{
+    width: 100%; /*vija mbulon te gjithe gjeresine e linkut kur ka klasen vija-aktive ose kur e zgjedhim me Tab*/
+
+}
+.pronat{
+    margin: 16px 0 0 5vw; /*le 16px siper dhe 5vw nete majt*/
+    border: 1px solid #c8a97e; /*i jep linkut nje kornize te holle ngjyre ari*/
+    padding: 11px 18px; /* hapesire: lart/poshte, anesh*/
+    background-color: rgba(14,14,16,0.55);
+    color: #f5f3ef;
+    font-size: 18px;
+}
+
+    @media (max-width: 760px) {
+    .paneli {
+        width: 42%;
+    }
+
+    .themelimi {
+        margin-top: 18px;
+        font-size: 10px;
+    }
+
+    .brand-tower-icon {
+        width: 58px;
+        margin-bottom: 10px;
+    }
+
+    .brand-main-row {
+        font-size: 21px;
+    }
+
+    .llogaria {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .copyright {
+        font-size: 10px;
+    }
+
+    .prezantimi {
+        width: 58%; /* Titulli dhe butonat rrinë në pjesën majtas. */
+    }
+
+    .brezi {
+        width: 100%;
+        padding: 16px 12px;
+    }
+
+    #titulli-dinamik {
+        font-size: 19px;
+    }
+
+    #titulli-dinamik br {
+        display: none; /* Titulli ndahet sipas hapësirës në telefon. */
+    }
+
+    .pronat-tabs {
+        margin-inline: 12px;
+        gap: 4px;
+        background-color: rgba(14, 14, 16, 0.55);
+    }
+
+    .tab {
+        padding-inline: 5px;
+        font-size: 12px;
+    }
+
+    .pronat {
+        margin-left: 12px;
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+   
+    .hero-bg {
+    background-position: center;
+    }
+    .brand-logo {
+    top: 48px;
+    transform: translateX(-50%); /* E mban logon në mes të panelit, afër pjesës së sipërme. */
+    }
+
+    .paneli::before {
+    background: linear-gradient(
+        to bottom,
+        rgba(14, 14, 16, 0.65) 0%,
+        rgba(14, 14, 16, 0.42) 17%,
+        transparent 34%
+    ); /* Hija nis sipër, prapa logos, dhe zbehet poshtë. */
+}
+
+    .brezi::before {
+    background: linear-gradient(to right, rgba(14, 14, 16, 0.78), transparent); /* E bën titullin ma të lexueshëm mbi foto. */
+    }
+    .paneli {
+    width: 100%;
+    pointer-events: none; /* Klikimet kalojnë te butonat poshtë panelit. */
+}
+
+.brand-logo {
+    top: 20px;
+    left: 16px;
+    transform: none;
+}
+
+.themelimi {
+    position: absolute;
+    top: 20px;
+    right: 16px;
+    margin: 0;
+}
+
+.permbajtja {
+    padding-bottom: 90px; /* Lë vend poshtë për Log in, Register dhe ©. */
+    background: linear-gradient(
+        to top,
+        rgba(14, 14, 16, 0.88),
+        transparent 55%
+    );
+}
+
+.prezantimi {
+    width: 100%;
+}
+
+.brezi::before {
+    background: none;
+}
+
+.pronat-tabs {
+    background: transparent;
+}
+
+.paneli-poshte {
+    bottom: 16px;
+}
+
+.llogaria {
+    pointer-events: auto; /* Log in dhe Register mbesin të klikueshëm. */
+}
+}
+
+
