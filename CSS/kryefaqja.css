@@ -276,50 +276,40 @@ a{
     .brand-main-row {
         font-size: 21px;
     }
-
     .llogaria {
         gap: 6px;
         font-size: 12px;
     }
-
     .copyright {
         font-size: 10px;
     }
-
     .prezantimi {
         width: 58%; /* Titulli dhe butonat rrinë në pjesën majtas. */
     }
-
     .brezi {
         width: 100%;
         padding: 16px 12px;
     }
-
     #titulli-dinamik {
         font-size: 19px;
     }
-
     #titulli-dinamik br {
         display: none; /* Titulli ndahet sipas hapësirës në telefon. */
     }
-
     .pronat-tabs {
         margin-inline: 12px;
         gap: 4px;
         background-color: rgba(14, 14, 16, 0.55);
     }
-
     .tab {
         padding-inline: 5px;
         font-size: 12px;
     }
-
     .pronat {
         margin-left: 12px;
         padding: 9px 12px;
         font-size: 14px;
     }
-   
     .hero-bg {
     background-position: center;
     }
@@ -327,7 +317,6 @@ a{
     top: 48px;
     transform: translateX(-50%); /* E mban logon në mes të panelit, afër pjesës së sipërme. */
     }
-
     .paneli::before {
     background: linear-gradient(
         to bottom,
@@ -336,7 +325,6 @@ a{
         transparent 34%
     ); /* Hija nis sipër, prapa logos, dhe zbehet poshtë. */
 }
-
     .brezi::before {
     background: linear-gradient(to right, rgba(14, 14, 16, 0.78), transparent); /* E bën titullin ma të lexueshëm mbi foto. */
     }
@@ -344,20 +332,17 @@ a{
     width: 100%;
     pointer-events: none; /* Klikimet kalojnë te butonat poshtë panelit. */
 }
-
 .brand-logo {
     top: 20px;
     left: 16px;
     transform: none;
 }
-
 .themelimi {
     position: absolute;
     top: 20px;
     right: 16px;
     margin: 0;
 }
-
 .permbajtja {
     padding-bottom: 90px; /* Lë vend poshtë për Log in, Register dhe ©. */
     background: linear-gradient(
@@ -366,26 +351,19 @@ a{
         transparent 55%
     );
 }
-
 .prezantimi {
     width: 100%;
 }
-
 .brezi::before {
     background: none;
 }
-
 .pronat-tabs {
     background: transparent;
 }
-
 .paneli-poshte {
     bottom: 16px;
 }
-
 .llogaria {
     pointer-events: auto; /* Log in dhe Register mbesin të klikueshëm. */
 }
 }
-
-

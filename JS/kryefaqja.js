@@ -1,6 +1,6 @@
 const viti = document.getElementById("viti");
 const lidhjet = document.querySelectorAll(".vija-motion");
-viti.textContent=new Date().getFullYear(); //vendos vitin aktual te rreshtit (c)
+viti.textContent=new Date().getFullYear();
 for(const lidhja of lidhjet){
     lidhja.onmouseenter = function(){
         lidhja.classList.add("vija-aktive");
@@ -47,7 +47,7 @@ for(const lidhja of lidhjet){
         autoSlideTimer=setInterval(function(){
             const indeksiTjeter = (currentSlide+1)%fotot.length;
             goToSlide(indeksiTjeter);
-        }, 3200);        
+        }, 3200);
     }
     for(let i = 0; i<butonat.length; i++){
         butonat[i].onclick =function(){
@@ -56,4 +56,3 @@ for(const lidhja of lidhjet){
         };
     }
     resetAutoSlide();
-

@@ -4,25 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>B&amp;S Empire Residence</title>
-    <!-- Fontet nga Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
-    <!-- Lidhja e HTML me CSS (deklarim i jashtem) -->
-    <link rel="stylesheet" href="../CSS/kryefaqja.css">
+    <!--kemi perdor fonte nga google sites: -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!--Lidhja me Google fonts-->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!--Lidhja me serverin e files te fonteve-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"> <!--Ngarikimi i fontit Cormorant Garamond -->
+    <link rel="stylesheet" href="../CSS/kryefaqja.css"> <!--lidhja html me css-->
 </head>
 <body>
     <div class="kryefaqja" id="kryefaqja">
-        <div class="hero-bg foto-vila active"></div> <!-- 3 foto ne background, vetem njera ka klasen active (shfaqet) -->
-        <div class="hero-bg foto-banesa"></div>
+        <div class="hero-bg foto-vila active"></div> <!--hero-bg: fotoja e madhe ne background (bg -> background), foto-vila: cakton foton e viles, active: shfaq foton e dhene te paren kur hapet faqja-->
+        <div class="hero-bg foto-banesa"></div> 
         <div class="hero-bg foto-shtepi"></div>
-
-        <header class="paneli"> <!-- paneli ne te djathte: logoja, Log in | Register -->
+        
+        <header class="paneli"> <!--pjesa ku vendosim Log in | Register-->
             <p class="themelimi">ESTD. 2026</p>
-
-            <div class="brand-logo">
-                <!-- SVG (Scalable Vector Graphics): vizatim me HTML, ketu e vizatojme logon dhe ikonen e kulles -->
-                <svg class="brand-tower-icon"
+           
+            <div class="brand-logo"> 
+                <!--SVG (Scaleable Vector Graphics) Vizatim me HTML. Ne kete rast vizatojme logon dhe ikonen lart-->
+                <svg class="brand-tower-icon"  
                     viewBox="50 4 125 154"
                     fill="currentColor"
                     xmlns="http://www.w3.org/2000/svg"
@@ -77,18 +76,18 @@
                 <span class="vija-horizontale"></span>
                 <span class="brand-residence">RESIDENCE</span>
             </div>
-            <footer class="paneli-poshte">
+            <div class="paneli-poshte">
                 <nav class="llogaria" aria-label="Llogaria">
                     <a class="vija-motion" href="login.html">Log in</a>
                     <span class="vija-ndarese"></span>
                     <a class="vija-motion" href="register.html">Register</a>
                 </nav>
                 <p class="copyright">© <span id="viti">2026</span> B&amp;S Empire Residence</p>
-            </footer>
+            </div>
         </header>
 
         <main class="permbajtja">
-            <section class="prezantimi"> <!-- section: grupon titullin, butonat dhe linkun -->
+            <section class="prezantimi"> <!--section: grupon butonat, titullin dhe linkun ne nje pjes, class: emri qe perdorim ne css per te ia caktuar pamjen-->
                 <div class="brezi">
                     <h1 id="titulli-dinamik">Aty ku horizonti takon shtëpinë tënde<br> dhe luksi merr kuptim.</h1>
                 </div>
@@ -96,12 +95,11 @@
                     <button class="tab active" type="button">Vila</button>
                     <button class="tab" type="button">Banesa</button>
                     <button class="tab" type="button">Shtëpi</button>
-                    <span class="vija-tabs" id="vija-tabs"></span> <!-- vija qe leviz nen butonin aktiv -->
                 </div>
                 <a class="pronat vija-motion" href="pronat.html">Shiko Pronat</a>
             </section>
         </main>
-    </div>
-    <script src="../JS/kryefaqja.js"></script>
-</body>
+        </div>
+        <script src="../JS/kryefaqja.js"></script>
+    </body>
 </html>
