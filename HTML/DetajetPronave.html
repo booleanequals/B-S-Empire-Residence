@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detajet e pronave | B&amp;S Empire Residence</title>
+<link rel="stylesheet" href="../CSS/DetajetPronave.css">
+</head>
+<body>
+<header class="top">
+  <a href="kryefaqja.html" class="logo"><img src="../Images/empire-icon.png" alt="B&amp;S Empire Residence"></a>
+  <nav id="cats"></nav>
+  <a class="back" href="ShikoPronat.html">Kthehu te pronat</a>
+</header>
+<div class="bgs"><div class="bg"></div><div class="bg"></div></div>
+<main class="info">
+  <div class="subs" id="subs"></div>
+  <h1 id="name"></h1>
+  <p id="desc" class="desc"></p>
+  <dl class="grid">
+    <div><dt>Lokacioni</dt><dd id="loc"></dd></div>
+    <div><dt>Sipërfaqja</dt><dd id="area"></dd></div>
+    <div><dt>Ndarja</dt><dd id="rooms"></dd></div>
+    <div><dt>Çmimi</dt><dd id="price" class="gold"></dd></div>
+  </dl>
+  <ul id="feat" class="feat"></ul>
+  <button id="offer" class="cta" type="button">Cakto konsultimin</button>
+</main>
+<button class="nav l" id="prev" aria-label="Para"></button>
+<button class="nav r" id="next" aria-label="Pas"></button>
+<div class="prog" id="prog"></div>
+<div class="modal" id="modal" hidden>
+ <div class="box" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <button class="x" id="mx" type="button" aria-label="Mbyll">&times;</button>
+  <div class="steps" id="steps"><span class="on">Të dhënat</span><span>Termini</span><span>Konfirmimi</span></div>
+  <form id="mf" novalidate>
+   <section>
+    <h2 id="mt">Le të njihemi</h2>
+    <p class="mp" id="mp"></p>
+    <div class="two">
+     <label>Emri<input name="emri" autocomplete="given-name"></label>
+     <label>Mbiemri<input name="mbiemri" autocomplete="family-name"></label>
+    </div>
+    <label>Numri i telefonit<input name="tel" type="tel" placeholder="+383 4X XXX XXX" autocomplete="tel"></label>
+    <label>Email<input name="email" type="email" placeholder="emri@shembull.com" autocomplete="email"></label>
+    <label>Ku gjendesh<input name="qyteti" placeholder="Qyteti dhe lagjja" autocomplete="address-level2"></label>
+   </section>
+   <section hidden>
+    <h2>Kur të përshtatet?</h2>
+    <label>Data<input type="date" name="data" id="md"></label>
+    <fieldset><legend>Ora</legend><div class="slots" id="slots"></div></fieldset>
+    <fieldset><legend>Mënyra e takimit</legend><div class="slots" id="modes"></div></fieldset>
+    <label>Për çfarë konsultohemi
+     <select name="tema"><option>Çmimi dhe plani i pagesës</option><option>Zgjedhja e zonës</option><option>Financim me bankë</option><option>Detaje për pronën</option></select></label>
+    <label>Diçka që duhet ta dimë (opsionale)<textarea name="shenim" rows="2"></textarea></label>
+   </section>
+   <section hidden>
+    <h2>Konfirmo terminin</h2>
+    <dl class="sum" id="sum"></dl>
+   </section>
+   <section hidden class="done">
+    <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
+    <h2>Termini u caktua</h2>
+    <p id="dp" class="mp"></p>
+    <p class="mp" id="cd"></p>
+    <button class="cta" type="button" id="home">Shko te kryefaqja</button>
+   </section>
+   <p class="err" id="me" role="alert" hidden></p>
+   <div class="foot" id="foot">
+    <button class="ghost" type="button" id="bk">Prapa</button>
+    <button class="cta" type="submit" id="nx">Vazhdo</button>
+   </div>
+  </form>
+ </div>
+</div>
+<script src="../JS/DetajetPronave.js"></script>
+</body>
+</html>
