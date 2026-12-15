@@ -1,0 +1,505 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #141414;
+    color: #fff8f0;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.permbajtja {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.permbajtja-pronave,
+.paneli-pronave {
+    height: 100%;
+}
+
+.paneli-pronave {
+    display: flex;
+    align-items: center;
+}
+
+.pamja-prones {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.foto-prones {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 42% center;
+    opacity: 0;
+    transform: scale(1.1);
+    transition: opacity 1.2s ease, transform 1.6s ease;
+}
+
+.foto-prones.aktive {
+    opacity: 1;
+    transform: scale(1);
+    animation: levizja-e-fotos 6.5s linear both;
+}
+
+.foto-prones.nga-djathtas {
+    transform: translateX(90px) scale(1.1);
+    transition: none;
+}
+
+.foto-prones.nga-majtas {
+    transform: translateX(-90px) scale(1.1);
+    transition: none;
+}
+
+.foto-prones.shkon-majtas {
+    transform: translateX(-90px) scale(1.05);
+}
+
+.foto-prones.shkon-djathtas {
+    transform: translateX(90px) scale(1.05);
+}
+
+@keyframes levizja-e-fotos {
+    from { scale: 1; }
+    to { scale: 1.07; }
+}
+
+.mbulesa-foto {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 10% 17%, rgba(212, 175, 55, .08), transparent 49%),
+        linear-gradient(90deg, rgba(0, 0, 0, .81), rgba(0, 0, 0, .66) 34%,
+            rgba(0, 0, 0, .11) 68%, transparent);
+}
+
+.permbajtja::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: .03;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.91' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h170v170H0z' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.koka-lokacioneve {
+    position: absolute;
+    top: 24px;
+    right: 4vw;
+    z-index: 4;
+}
+
+#lokacionet {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px 14px;
+    color: #f6e7ce;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 8px #000;
+}
+
+.lokacioni {
+    position: relative;
+    padding-bottom: 5px;
+    white-space: nowrap;
+}
+
+.lokacioni + .lokacioni::before {
+    content: "•";
+    position: absolute;
+    left: -10px;
+    color: #c8a97e;
+}
+
+.lokacioni::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #d6b777;
+    transform: scaleX(0);
+    transition: transform .28s ease;
+}
+
+.lokacioni-aktiv::after {
+    transform: scaleX(1);
+}
+
+.permbajtja-tekst {
+    position: relative;
+    width: min(48%, 680px);
+    margin-left: 6vw;
+}
+
+.pershkrimi-prones {
+    transition: opacity .4s ease, transform .4s ease;
+}
+
+.pershkrimi-prones.fshihet {
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+.logo-poshte {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.brand-logo {
+    display: grid;
+    grid-template-columns: 35px auto;
+    grid-template-rows: auto 1px auto;
+    align-items: center;
+    gap: 4px 7px;
+    width: max-content;
+    color: #fff8f0;
+}
+
+.brand-tower-icon {
+    display: block;
+    grid-row: 1 / 4;
+    width: 35px;
+    height: auto;
+}
+
+.brand-main-row {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font: 400 21px/1 "Cormorant Garamond", "Times New Roman", serif;
+}
+
+.monogram-bs-svg {
+    display: block;
+    width: 25px;
+    height: auto;
+}
+
+.vija-ndarese {
+    width: 1px;
+    height: 14px;
+    background: #fff8f0;
+}
+
+.brand-empire {
+    letter-spacing: .04em;
+}
+
+.vija-horizontale {
+    grid-column: 2;
+    justify-self: center;
+    width: 20px;
+    height: 1px;
+    background: #fff8f0;
+}
+
+.brand-residence {
+    grid-column: 2;
+    justify-self: center;
+    font-size: 8px;
+    letter-spacing: .25em;
+}
+
+.kategoria-prones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    color: #d7b98e;
+    font-size: 13px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+}
+
+.kategoria-prones::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: #dbbf82;
+}
+
+.boshti-i-tekstit {
+    padding-left: 16px;
+    border-left: 1px solid rgba(212, 175, 55, .25);
+}
+
+#titulli-pronave {
+    margin: 0 0 12px;
+    color: #fffaf0;
+    font: 500 clamp(26px, 2.65vw, 39px)/1.16 "Cormorant Garamond", Georgia, serif;
+    text-shadow: 0 2px 14px #0007;
+}
+
+#pershkrimi-prones {
+    margin: 0;
+    color: #e5ddd2;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.thirrja-anetaresimit {
+    margin-top: 13px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(200, 169, 126, .35);
+}
+
+.te-kycura {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    background: rgba(15, 15, 15, .55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, .25);
+    color: #cfc4b4;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.te-kycura li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-bottom: 1px dashed rgba(200, 169, 126, .25);
+    transition: background-color .25s ease;
+}
+
+.te-kycura li:last-child {
+    border-bottom: 0;
+}
+
+.te-kycura li:hover {
+    background: rgba(212, 175, 55, .09);
+}
+
+.te-kycura span {
+    color: #c8a97e;
+    font-size: 9px;
+    letter-spacing: .09em;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.te-kycura span::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 12px;
+    margin-right: 5px;
+    vertical-align: -2px;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18' fill='none' stroke='%23dbc28f' stroke-width='1.4'%3E%3Crect x='2' y='8' width='12' height='9' rx='1'/%3E%3Cpath d='M5 8V5a3 3 0 0 1 6 0v3'/%3E%3C/svg%3E");
+}
+
+.thirrja-tekst {
+    margin: 0 0 7px;
+    color: #e7d2ac;
+    opacity: .65;
+    font: italic 400 16px/1.25 "Cormorant Garamond", Georgia, serif;
+}
+
+.butoni-hyr {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 2px;
+    background: #dcc398;
+    color: #161411;
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background-color .24s ease, box-shadow .24s ease;
+}
+
+.butoni-hyr:hover {
+    background: #e4cda4;
+    box-shadow: 0 2px 10px rgba(220, 195, 152, .14);
+}
+
+.shigjetat-pronave {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    left: 0;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2vw;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.shigjetat-pronave button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff5e4;
+    opacity: .68;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform .3s ease, color .25s ease, opacity .25s ease;
+}
+
+.shigjetat-pronave button span {
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+}
+
+#prona-paraprake span {
+    transform: rotate(-135deg);
+}
+
+#prona-tjeter span {
+    transform: rotate(45deg);
+}
+
+#prona-paraprake:hover {
+    transform: translateX(-6px);
+}
+
+#prona-tjeter:hover {
+    transform: translateX(6px);
+}
+
+.shigjetat-pronave button:hover,
+.shigjetat-pronave button:focus-visible {
+    opacity: 1;
+    color: #efd3a0;
+}
+
+@media (max-height: 660px) and (min-width: 761px) {
+    #pershkrimi-prones {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .permbajtja,
+    .permbajtja-pronave,
+    .paneli-pronave {
+        height: auto;
+        min-height: 100dvh;
+    }
+
+    .pamja-prones {
+        position: fixed;
+    }
+
+    .permbajtja-tekst {
+        width: 100%;
+        margin: 32px 0 0;
+        padding: 0 48px 24px;
+    }
+
+    .mbulesa-foto {
+        background:
+            radial-gradient(ellipse at 12% 20%, rgba(212, 175, 55, .08), transparent 54%),
+            linear-gradient(90deg, rgba(0, 0, 0, .79), rgba(0, 0, 0, .34)),
+            linear-gradient(0deg, rgba(0, 0, 0, .29), transparent 70%);
+    }
+
+    .koka-lokacioneve {
+        top: 9px;
+        right: 5vw;
+        left: 5vw;
+    }
+
+    #lokacionet {
+        gap: 4px 11px;
+        font-size: 9px;
+        letter-spacing: .1em;
+    }
+
+    .lokacioni + .lokacioni::before {
+        left: -8px;
+    }
+
+    .brand-main-row {
+        font-size: 17px;
+    }
+
+    .monogram-bs-svg {
+        width: 21px;
+    }
+
+    .boshti-i-tekstit {
+        padding-left: 11px;
+    }
+
+    #titulli-pronave {
+        font-size: clamp(21px, 5.5vw, 28px);
+    }
+
+    #pershkrimi-prones {
+        font-size: 13px;
+    }
+
+    #pershkrimi-prones br + br {
+        display: none;
+    }
+
+    .te-kycura li {
+        padding: 5px 7px;
+    }
+
+    .shigjetat-pronave {
+        padding: 0;
+    }
+
+    .shigjetat-pronave button span {
+        width: 11px;
+        height: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .foto-prones,
+    .pershkrimi-prones,
+    .lokacioni::after,
+    .butoni-hyr,
+    .shigjetat-pronave button {
+        transition: none;
+    }
+
+    .foto-prones.aktive {
+        animation: none;
+    }
+
+    #prona-paraprake:hover,
+    #prona-tjeter:hover {
+        transform: none;
+    }
+}

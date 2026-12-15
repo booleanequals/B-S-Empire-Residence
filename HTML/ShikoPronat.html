@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pamja e Pronave | B&amp;S Empire Residence</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="../CSS/ShikoPronat.css">
+</head>
+<body>
+    <div class="permbajtja">
+        <header class="koka-lokacioneve">
+            <nav aria-label="Lokacionet e kategorisë">
+                <span id="lokacionet"></span>
+            </nav>
+        </header>
+
+        <main class="permbajtja-pronave">
+            <section class="paneli-pronave" aria-labelledby="titulli-pronave">
+                <div class="pamja-prones">
+                    <img id="foto-a" class="foto-prones aktive"
+                         src="../Images/trailer.vila1.png" alt="Vilë me pishinë">
+                    <img id="foto-b" class="foto-prones" alt="" aria-hidden="true">
+                    <div class="mbulesa-foto"></div>
+                </div>
+
+                <div class="permbajtja-tekst">
+                    <div class="pershkrimi-prones">
+                        <div class="logo-poshte">
+                            <div class="brand-logo" aria-label="B&amp;S Empire Residence">
+                                <svg class="brand-tower-icon"
+                                     viewBox="50 4 125 154"
+                                     fill="currentColor"
+                                     xmlns="http://www.w3.org/2000/svg"
+                                     aria-hidden="true">
+                                    <path d="M107 15L114 5V147H102V38L107 32V15Z"/>
+                                    <path d="M117 42L123 48V147H117V42Z"/>
+                                    <path d="M87 65L98 53V147H93V73L87 79V65Z"/>
+                                    <path d="M87 83L91 79V147H87V83Z"/>
+                                    <path d="M126 53L138 65V147H133V79L126 72V53Z"/>
+                                    <path d="M126 76L131 81V147H126V76Z"/>
+                                    <path d="M74 96L84 85V147H74V96Z"/>
+                                    <path d="M141 85L151 96V147H141V85Z"/>
+                                    <path d="M52 156C88 144 137 144 173 156C137 148 88 148 52 156Z"/>
+                                </svg>
+
+                                <span class="brand-main-row">
+                                    <svg class="monogram-bs-svg"
+                                         viewBox="2 1 102 63"
+                                         fill="currentColor"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         aria-hidden="true">
+                                        <path fill-rule="evenodd" d="
+                                            M3 3H28C40 3 47 8 47 17C47 26 38 29 29 31
+                                            C43 32 52 37 52 47C52 57 42 62 28 62H3V61
+                                            H6C8 61 9 59 9 56V10C9 6 8 4 3 4Z
+                                            M15 5V31C20 28 24 27 30 25C38 22 41 19 41 15
+                                            C41 8 36 5 27 5Z
+                                            M15 43V60H27C39 60 46 55 46 47C46 38 38 33 29 33
+                                            C22 33 17 37 15 43Z"/>
+                                        <path d="
+                                            M98 3H99L100 22H99C96 10 88 4 78 4
+                                            C70 4 64 8 64 15C64 23 73 28 82 32
+                                            C94 38 102 43 102 51C102 59 93 63 81 63
+                                            C67 63 56 56 47 44C42 37 38 34 31 33
+                                            C42 33 48 38 54 45C62 55 70 61 81 61
+                                            C90 61 96 57 96 51C96 44 87 40 77 35
+                                            C66 29 58 24 58 16C58 8 67 2 78 2
+                                            C86 2 92 5 96 8Z"/>
+                                        <text x="54" y="34" text-anchor="middle"
+                                              font-family="Cormorant Garamond, Georgia, serif"
+                                              font-size="21">&amp;</text>
+                                    </svg>
+
+                                    <span class="vija-ndarese"></span>
+                                    <span class="brand-empire">EMPIRE</span>
+                                </span>
+
+                                <span class="vija-horizontale"></span>
+                                <span class="brand-residence">RESIDENCE</span>
+                            </div>
+                        </div>
+
+                        <p id="kategoria-prones" class="kategoria-prones">Vilat</p>
+
+                        <div class="boshti-i-tekstit">
+                            <h1 id="titulli-pronave">Tre botë private.</h1>
+                            <p id="pershkrimi-prones"></p>
+                        </div>
+
+                        <div class="thirrja-anetaresimit">
+                            <ul class="te-kycura">
+                                <li>Lokacionet në hartë <span>Vetëm për anëtarët</span></li>
+                                <li>Çmimet <span>Vetëm për anëtarët</span></li>
+                                <li>Planimetritë dhe pamjet e brendshme <span>Vetëm për anëtarët</span></li>
+                            </ul>
+
+                            <p class="thirrja-tekst">Zbulo botën ku rehatia maskohet me elegancë</p>
+
+                            <a class="butoni-hyr" href="DetajetPronave.html">Shiko më shumë</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shigjetat-pronave">
+                    <button id="prona-paraprake" type="button" aria-label="Kategoria paraprake">
+                        <span aria-hidden="true"></span>
+                    </button>
+                    <button id="prona-tjeter" type="button" aria-label="Kategoria tjetër">
+                        <span aria-hidden="true"></span>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+   <script src="../JS/ShikoPronat.js"></script>
+</body>
+</html>

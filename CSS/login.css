@@ -1,120 +1,303 @@
 :root {
-    --nata: #12151a;
+    --nata: #242220;
     --bardhe: #f5f3ee;
-    --gri: #b4b9c0;
+    --gri: #c2bcb4;
     --shampanje: #d4bf94;
     --gabim: #f0988b;
     --vija: rgba(255, 255, 255, .22);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { height: 100%; }
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    min-height: 100%;
-    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
-    background: var(--nata);
+    background: var(--nata) url("../Images/SfondiLlogarise.png") center / cover no-repeat;
     color: var(--bardhe);
-    font-size: 1rem;
+    font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.5;
 }
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 1px solid var(--shampanje); outline-offset: 4px; }
 
-.sfondi { position: fixed; inset: 0; z-index: -1; background: var(--nata); }
-.sfondi::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(10, 12, 16, .72) 0%, rgba(10, 12, 16, .35) 55%, rgba(10, 12, 16, .6) 100%);
+a {
+    color: inherit;
+    text-decoration: none;
 }
-.foto {
-    position: absolute; inset: 0;
-    background-size: cover; background-position: center;
-    opacity: 0; transform: scale(1.05);
-    transition: opacity 1.6s ease, transform 8s ease-out;
+
+:focus-visible {
+    outline: 1px solid var(--shampanje);
+    outline-offset: 4px;
 }
-.foto.active { opacity: 1; transform: scale(1); }
 
 .faqja {
     min-height: 100vh;
     display: grid;
-    grid-template-columns: 1fr minmax(340px, 460px);
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: "logo logo" "slogani karta" "poshte poshte";
-    column-gap: 4rem;
-    padding: 2rem clamp(1.5rem, 5vw, 5rem);
+    grid-template-rows: 1fr auto;
+    gap: 1.25rem;
+    padding: 1.5rem 5vw;
 }
 
-.brand-logo { grid-area: logo; justify-self: start; display: inline-flex; flex-direction: column; align-items: center; gap: .45rem; color: var(--bardhe); }
-.brand-tower-icon { height: 64px; width: auto; }
-.brand-main-row { display: flex; align-items: center; gap: .6rem; }
-.monogram-bs-svg { height: 24px; width: auto; }
-.vija-ndarese { width: 1px; height: 20px; background: currentColor; opacity: .7; }
-.brand-empire { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; letter-spacing: .3em; margin-right: -.3em; }
-.vija-horizontale { width: 100%; height: 1px; background: currentColor; opacity: .6; }
-.brand-residence { font-size: .6rem; letter-spacing: .5em; margin-right: -.5em; }
-
-.slogani {
-    grid-area: slogani; align-self: end; padding-bottom: 1rem;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(2rem, 3.6vw, 3.4rem); font-weight: 600; line-height: 1.15;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, .45);
-}
-
-.karta {
-    grid-area: karta; align-self: center; width: 100%;
-    padding: 1.75rem 2.25rem 1.25rem;
-    background: rgba(16, 19, 24, .55);
-    -webkit-backdrop-filter: blur(18px) saturate(120%);
-    backdrop-filter: blur(18px) saturate(120%);
-    border: 1px solid var(--vija);
+/* Paneli i përbashkët për logon dhe formularin */
+.permbajtja-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    place-self: center;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 448px;
+    margin-top: 1.25rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(212, 191, 148, .28);
     border-radius: 4px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .4);
+    background: rgba(21, 19, 17, .48);
+    backdrop-filter: blur(8px);
 }
-.karta h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 2.6rem; line-height: 1.1; }
-.nentitulli { color: var(--gri); margin: .3rem 0 1.25rem; font-size: .95rem; }
 
-.fushe { margin-bottom: .55rem; }
-.fushe label { display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gri); margin-bottom: .3rem; }
-.fushe input[type="text"], .fushe input[type="email"], .fushe input[type="tel"], .fushe input[type="password"] {
-    width: 100%; padding: .6rem .85rem;
-    background: rgba(255, 255, 255, .08); color: var(--bardhe);
-    border: 1px solid transparent; border-bottom-color: var(--vija); border-radius: 2px;
-    font: inherit; font-size: 1rem;
-    transition: border-color .25s, background .25s;
+/* Logoja */
+.brand-logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
 }
-.fushe input::placeholder { color: rgba(180, 185, 192, .55); }
-.fushe input:focus { outline: none; background: rgba(255, 255, 255, .13); border-bottom-color: var(--shampanje); }
-.fushe.ka-gabim input { border-bottom-color: var(--gabim); }
-.gabim { display: block; min-height: .85rem; margin-top: .1rem; color: var(--gabim); font-size: .8rem; }
 
-.fjalekalimi-wrap { position: relative; }
-.fjalekalimi-wrap input { padding-right: 4.5rem !important; }
-.shfaq-fjalekalimin { position: absolute; right: .85rem; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--gri); font: inherit; font-size: .85rem; cursor: pointer; }
-.shfaq-fjalekalimin:hover { color: var(--bardhe); }
+.brand-tower-icon {
+    display: block;
+    width: 64px;
+    height: auto;
+    margin-bottom: 10px;
+}
 
-.zgjedhje { display: flex !important; align-items: center; gap: .6rem; cursor: pointer; margin: 0 !important; text-transform: none !important; letter-spacing: 0 !important; font-size: .9rem !important; }
-.zgjedhje input { accent-color: var(--shampanje); width: 1rem; height: 1rem; }
+.brand-main-row {
+    display: flex;
+    align-items: center;
+    gap: .27em;
+    font: 400 28px/1 "Cormorant Garamond", Georgia, serif;
+}
+
+.monogram-bs-svg {
+    display: block;
+    width: auto;
+    height: .68em;
+}
+
+.vija-ndarese {
+    width: 1px;
+    height: .65em;
+    background: currentColor;
+    opacity: .8;
+}
+
+.brand-empire {
+    letter-spacing: .045em;
+}
+
+.vija-horizontale {
+    width: 30px;
+    height: 1px;
+    margin: 8px 0;
+    background: currentColor;
+}
+
+.brand-residence {
+    padding-left: .32em;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: .32em;
+}
+
+/* Formulari */
+.karta {
+    width: 100%;
+}
+
+.karta h1 {
+    font: 600 2.6rem/1.1 "Cormorant Garamond", Georgia, serif;
+}
+
+.nentitulli {
+    margin: .3rem 0 1.25rem;
+    color: var(--gri);
+    font-size: .95rem;
+}
+
+.fushe {
+    margin-bottom: .55rem;
+}
+
+.fushe label {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--gri);
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.fushe input {
+    width: 100%;
+    min-height: 44px;
+    padding: .6rem .85rem;
+    border: 1px solid transparent;
+    border-bottom-color: var(--vija);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, .08);
+    color: var(--bardhe);
+    font: inherit;
+    transition: border-color .25s, background-color .25s;
+}
+
+.fushe input::placeholder {
+    color: rgba(245, 243, 238, .5);
+}
+
+.fushe input:focus {
+    outline: none;
+    border-bottom-color: var(--shampanje);
+    background: rgba(255, 255, 255, .13);
+}
+
+.fushe.ka-gabim input {
+    border-bottom-color: var(--gabim);
+}
+
+.gabim {
+    display: block;
+    min-height: .85rem;
+    margin-top: .1rem;
+    color: var(--gabim);
+    font-size: .8rem;
+}
+
+.fjalekalimi-wrap {
+    position: relative;
+}
+
+.fjalekalimi-wrap input {
+    padding-right: 4.5rem;
+}
+
+.shfaq-fjalekalimin {
+    position: absolute;
+    top: 50%;
+    right: .85rem;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--gri);
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+
+.shfaq-fjalekalimin:hover {
+    color: var(--bardhe);
+}
+
+.rresht-opsione {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .65rem 1rem;
+    margin: .35rem 0 1.1rem;
+    color: var(--gri);
+    font-size: .9rem;
+}
+
+.zgjedhje {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+}
+
+.zgjedhje input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--shampanje);
+}
 
 .butoni {
-    width: 100%; margin-top: .6rem; padding: .85rem 1rem;
-    background: transparent; color: var(--bardhe);
-    border: 1px solid var(--bardhe); border-radius: 2px;
-    font: inherit; font-size: 1rem; letter-spacing: .12em;
-    cursor: pointer; transition: background .25s, color .25s;
+    width: 100%;
+    padding: .8rem 1rem;
+    border: 1px solid var(--shampanje);
+    border-radius: 2px;
+    background: var(--shampanje);
+    color: #171513;
+    font: inherit;
+    letter-spacing: .1em;
+    cursor: pointer;
+    transition: background-color .25s, border-color .25s;
 }
-.butoni:hover { background: var(--bardhe); color: var(--nata); }
-.mesazh-forme { min-height: 1.4rem; margin-top: .75rem; text-align: center; color: var(--shampanje); font-size: .9rem; }
-.poshte-forme { margin-top: .25rem; text-align: center; color: var(--gri); font-size: .95rem; }
-.poshte-forme a { color: var(--bardhe); }
-.copyright { grid-area: poshte; justify-self: end; margin-top: 1.5rem; font-size: .78rem; color: var(--gri); }
 
-.vija-motion { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
-.vija-motion:hover, .vija-motion:focus-visible { background-size: 100% 1px; }
-
-.rresht-opsione { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: .35rem 0 1.1rem; font-size: .9rem; color: var(--gri); }
-@media (max-width: 900px) {
-    .faqja { grid-template-columns: 1fr; grid-template-areas: "logo" "karta" "poshte"; padding: 1.25rem; row-gap: 1.5rem; }
-    .brand-logo { justify-self: center; }
-    .slogani { display: none; }
-    .karta { max-width: 460px; justify-self: center; padding: 1.75rem 1.5rem 1.25rem; }
-    .copyright { justify-self: center; margin-top: 0; }
+.butoni:hover {
+    border-color: #e4d1a9;
+    background: #e4d1a9;
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.mesazh-forme {
+    margin-top: .75rem;
+    color: var(--shampanje);
+    font-size: .9rem;
+    text-align: center;
+}
+
+.mesazh-forme:empty {
+    display: none;
+}
+
+.poshte-forme {
+    margin-top: 1rem;
+    color: var(--gri);
+    font-size: .95rem;
+    text-align: center;
+}
+
+.poshte-forme a {
+    color: var(--bardhe);
+}
+
+.vija-motion {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .3s;
+}
+
+.vija-motion:hover,
+.vija-motion:focus-visible {
+    background-size: 100% 1px;
+}
+
+.copyright {
+    color: var(--gri);
+    font-size: .78rem;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .faqja {
+        padding: 1.25rem 1rem;
+    }
+
+    .permbajtja-login {
+        margin-top: .5rem;
+        padding: 1.25rem;
+    }
+
+    .brand-tower-icon {
+        width: 48px;
+    }
+
+    .brand-main-row {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fushe input,
+    .butoni,
+    .vija-motion {
+        transition: none;
+    }
+}

@@ -1,57 +1,90 @@
-const fotot = ["Refleks.png", "shtepite.png", "Horizonti.png"];
-const koha = 6000;
-const sfondi = document.getElementById("sfondi");
-const slides = fotot.map(function (emri, i) {
-    const d = document.createElement("div");
-    d.className = "foto" + (i === 0 ? " active" : "");
-    d.style.backgroundImage = 'url("../Images/' + emri + '")';
-    sfondi.appendChild(d);
-    return d;
-});
-let aktive = 0;
-if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(function () {
-        slides[aktive].classList.remove("active");
-        aktive = (aktive + 1) % slides.length;
-        slides[aktive].classList.add("active");
-    }, koha);
-}
-
-document.getElementById("viti").textContent = new Date().getFullYear();
-
+const viti = document.getElementById("viti");
 const forma = document.getElementById("forma");
-const mesazhi = forma.querySelector(".mesazh-forme");
-forma.querySelectorAll(".shfaq-fjalekalimin").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-        const inp = btn.previousElementSibling;
-        const fshehur = inp.type === "password";
-        inp.type = fshehur ? "text" : "password";
-        btn.textContent = fshehur ? "Fshih" : "Shfaq";
-    });
-});
-function gabim(inp, tekst) {
-    const fusha = inp.closest(".fushe");
-    fusha.classList.toggle("ka-gabim", !!tekst);
-    fusha.querySelector(".gabim").textContent = tekst || "";
-    return !tekst;
-}
-const v = (id) => document.getElementById(id);
-const emailOk = (x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim());
+const mesazhi = document.getElementById("mesazh-forme");
 
-forma.addEventListener("submit", function (e) {
-    e.preventDefault();
-    mesazhi.textContent = "";
-    let ok = true;
-    ["emri", "mbiemri"].forEach(function (id) {
-        ok = gabim(v(id), v(id).value.trim() ? "" : "Plotëso këtë fushë.") && ok;
-    });
-    ok = gabim(v("email"), emailOk(v("email").value) ? "" : "Shkruaj një email të vlefshëm.") && ok;
-    ok = gabim(v("telefoni"), /^\+?[0-9\s]{8,15}$/.test(v("telefoni").value.trim()) ? "" : "Shkruaj një numër telefoni të vlefshëm.") && ok;
-    const fj = v("fjalekalimi").value;
-    ok = gabim(v("fjalekalimi"), fj.length >= 8 ? "" : "Fjalëkalimi duhet të ketë të paktën 8 karaktere.") && ok;
-    ok = gabim(v("konfirmo"), v("konfirmo").value === fj ? "" : "Fjalëkalimet nuk përputhen.") && ok;
-    ok = gabim(v("kushtet"), v("kushtet").checked ? "" : "Duhet të pajtohesh me kushtet.") && ok;
-    if (ok) {
-        mesazhi.textContent = "Llogaria u krijua me sukses.";
-    }
+const emri = document.getElementById("emri");
+const mbiemri = document.getElementById("mbiemri");
+const email = document.getElementById("email");
+const telefoni = document.getElementById("telefoni");
+const fjalekalimi = document.getElementById("fjalekalimi");
+const konfirmo = document.getElementById("konfirmo");
+const kushtet = document.getElementById("kushtet");
+
+viti.textContent = new Date().getFullYear();
+
+const butonat = forma.querySelectorAll(".shfaq-fjalekalimin");
+
+butonat.forEach(function (butoni) {
+    butoni.onclick = function () {
+        const fusha = document.getElementById(butoni.getAttribute("aria-controls"));
+        const eshteFshehur = fusha.type === "password";
+        const veprimi = eshteFshehur ? "Fshih" : "Shfaq";
+        const emertimi = fusha.id === "konfirmo"
+            ? "konfirmimin e fjalëkalimit"
+            : "fjalëkalimin";
+
+        fusha.type = eshteFshehur ? "text" : "password";
+        butoni.textContent = veprimi;
+        butoni.setAttribute("aria-label", veprimi + " " + emertimi);
+    };
 });
+
+function shfaqGabimin(fusha, teksti) {
+    const grupi = fusha.closest(".fushe");
+    grupi.querySelector(".gabim").textContent = teksti;
+
+    if (teksti) {
+        grupi.classList.add("ka-gabim");
+        fusha.setAttribute("aria-invalid", "true");
+    } else {
+        grupi.classList.remove("ka-gabim");
+        fusha.removeAttribute("aria-invalid");
+    }
+}
+
+forma.onsubmit = function (ngjarja) {
+    ngjarja.preventDefault();
+    mesazhi.textContent = "";
+
+    const emailIVlefshem = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    const numri = telefoni.value.trim().replace(/\s/g, "");
+    const telefoniIVlefshem = /^\+?[0-9]{8,15}$/.test(numri);
+
+    let gabimiKonfirmimit = "";
+
+    if (konfirmo.value === "") {
+        gabimiKonfirmimit = "Konfirmo fjalëkalimin.";
+    } else if (konfirmo.value !== fjalekalimi.value) {
+        gabimiKonfirmimit = "Fjalëkalimet nuk përputhen.";
+    }
+
+    const kontrollet = [
+        [emri, emri.value.trim() ? "" : "Shkruaj emrin."],
+        [mbiemri, mbiemri.value.trim() ? "" : "Shkruaj mbiemrin."],
+        [email, emailIVlefshem ? "" : "Shkruaj një email të vlefshëm."],
+        [telefoni, telefoniIVlefshem ? "" : "Shkruaj një numër telefoni të vlefshëm."],
+        [fjalekalimi, fjalekalimi.value.length >= 8 ? "" : "Përdor të paktën 8 karaktere."],
+        [konfirmo, gabimiKonfirmimit],
+        [kushtet, kushtet.checked ? "" : "Duhet të pajtohesh me kushtet."]
+    ];
+
+    let fushaEPareMeGabim = null;
+
+    for (let i = 0; i < kontrollet.length; i++) {
+        const fusha = kontrollet[i][0];
+        const gabimi = kontrollet[i][1];
+
+        shfaqGabimin(fusha, gabimi);
+
+        if (gabimi && fushaEPareMeGabim === null) {
+            fushaEPareMeGabim = fusha;
+        }
+    }
+
+    if (fushaEPareMeGabim !== null) {
+        fushaEPareMeGabim.focus();
+        return;
+    }
+
+    mesazhi.textContent = "Formulari është plotësuar. Regjistrimi ende nuk është aktiv.";
+};
